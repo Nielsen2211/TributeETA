@@ -118,10 +118,10 @@ local function money(c, short)
   if short or g >= 100 then txt = (g > 0 and (BreakUpLargeNumbers and BreakUpLargeNumbers(g) or g) .. "g") or (s .. "s")
   elseif g > 0 then txt = g .. "g " .. s .. "s"
   else txt = s .. "s" end
-  return (neg and "−" or "") .. txt
+  return (neg and "-" or "") .. txt
 end
 local function dur(sec)
-  if not sec or sec < 0 then return "–" end
+  if not sec or sec < 0 then return "-" end
   sec = math.floor(sec)
   local h, m, s = math.floor(sec / 3600), math.floor(sec / 60) % 60, sec % 60
   if h > 0 then return string.format("%d:%02d:%02d", h, m, s) end
@@ -267,7 +267,7 @@ local function slotState(c, list)
   end
   if left and left > 0 then
     if left < 300 then return "low", dur(left), left end
-    return "ok", left >= 3600 and "∞" or dur(left), left
+    return "ok", left >= 3600 and "60m+" or dur(left), left
   end
   return "miss", T("missing")
 end
@@ -478,15 +478,49 @@ local function fs(parent, font, size, color)
   t:SetJustifyH("LEFT")
   return t
 end
+-- the ETA panel, cut in nine: the rounded corners keep their shape at any window size
 local function skin(frame)
-  local function part(name)
+  local TW, TH, PW, PH, R, S = 1024, 64, 520, 40, 16, 0.5
+  local function part(name, l, r)
     local t = frame:CreateTexture(nil, "BACKGROUND")
-    t:SetTexture(TEX .. name); t:SetTexCoord(0, 520 / 1024, 0, 40 / 64)
+    t:SetTexture(TEX .. name); t:SetTexCoord(l / TW, r / TW, 0, PH / TH)
     return t
   end
-  local top = part("PanelTop"); top:SetPoint("TOPLEFT"); top:SetPoint("TOPRIGHT"); top:SetHeight(20)
-  local bot = part("PanelBottom"); bot:SetPoint("BOTTOMLEFT"); bot:SetPoint("BOTTOMRIGHT"); bot:SetHeight(20)
-  local mid = part("PanelMid"); mid:SetPoint("TOPLEFT", top, "BOTTOMLEFT"); mid:SetPoint("BOTTOMRIGHT", bot, "TOPRIGHT")
+  local h, c = PH * S, R * S
+  local tl = part("PanelTop", 0, R); tl:SetSize(c, h); tl:SetPoint("TOPLEFT")
+  local tr = part("PanelTop", PW - R, PW); tr:SetSize(c, h); tr:SetPoint("TOPRIGHT")
+  local tm = part("PanelTop", R, PW - R); tm:SetPoint("TOPLEFT", tl, "TOPRIGHT"); tm:SetPoint("BOTTOMRIGHT", tr, "BOTTOMLEFT")
+  local bl = part("PanelBottom", 0, R); bl:SetSize(c, h); bl:SetPoint("BOTTOMLEFT")
+  local br = part("PanelBottom", PW - R, PW); br:SetSize(c, h); br:SetPoint("BOTTOMRIGHT")
+  local bm = part("PanelBottom", R, PW - R); bm:SetPoint("TOPLEFT", bl, "TOPRIGHT"); bm:SetPoint("BOTTOMRIGHT", br, "BOTTOMLEFT")
+  local mid = part("PanelMid", 0, PW); mid:SetPoint("TOPLEFT", tl, "BOTTOMLEFT"); mid:SetPoint("BOTTOMRIGHT", br, "TOPRIGHT")
+end
+-- one corner shape for every card and button: Round.tga (fill) or RoundLine.tga (thin edge), cut in nine
+local ROUND = { { 0, .25, 0, .25 }, { .75, 1, 0, .25 }, { 0, .25, .75, 1 }, { .75, 1, .75, 1 }, { .25, .75, 0, .25 }, { .25, .75, .75, 1 }, { 0, .25, .25, .75 }, { .75, 1, .25, .75 }, { .25, .75, .25, .75 } }
+local function round(parent, layer, line, radius)
+  local box = parent:CreateTexture(nil, layer or "BACKGROUND")
+  local p = {}
+  for i, c in ipairs(ROUND) do
+    local t = parent:CreateTexture(nil, layer or "BACKGROUND")
+    t:SetTexture(TEX .. (line and "RoundLine" or "Round")); t:SetTexCoord(c[1], c[2], c[3], c[4]); p[i] = t
+  end
+  local tl, tr, bl, br, top, bot, left, right, mid = unpack(p)
+  tl:SetPoint("TOPLEFT", box); tr:SetPoint("TOPRIGHT", box); bl:SetPoint("BOTTOMLEFT", box); br:SetPoint("BOTTOMRIGHT", box)
+  top:SetPoint("TOPLEFT", tl, "TOPRIGHT"); top:SetPoint("BOTTOMRIGHT", tr, "BOTTOMLEFT")
+  bot:SetPoint("TOPLEFT", bl, "TOPRIGHT"); bot:SetPoint("BOTTOMRIGHT", br, "BOTTOMLEFT")
+  left:SetPoint("TOPLEFT", tl, "BOTTOMLEFT"); left:SetPoint("BOTTOMRIGHT", bl, "TOPRIGHT")
+  right:SetPoint("TOPLEFT", tr, "BOTTOMLEFT"); right:SetPoint("BOTTOMRIGHT", br, "TOPRIGHT")
+  mid:SetPoint("TOPLEFT", tl, "BOTTOMRIGHT"); mid:SetPoint("BOTTOMRIGHT", br, "TOPLEFT")
+  for i = 1, 4 do p[i]:SetSize(radius or 6, radius or 6) end
+  local o = { box = box, parts = p }
+  function o:SetColorTexture(r, g, b, a) for _, t in ipairs(p) do t:SetVertexColor(r, g, b, a or 1) end end
+  function o:SetAllPoints(...) box:SetAllPoints(...) end
+  function o:SetPoint(...) box:SetPoint(...) end
+  function o:Show() for _, t in ipairs(p) do t:Show() end end
+  function o:Hide() for _, t in ipairs(p) do t:Hide() end end
+  function o:SetShown(v) if v then o:Show() else o:Hide() end end
+  o:SetAllPoints(parent)
+  return o
 end
 local function edges(f, c, layer, size)
   size = size or 1
@@ -502,9 +536,11 @@ local function edges(f, c, layer, size)
 end
 local function card(parent, edge)
   local f = CreateFrame("Frame", nil, parent)
-  local bg = f:CreateTexture(nil, "BACKGROUND"); bg:SetAllPoints(); bg:SetColorTexture(C.card[1], C.card[2], C.card[3], 1)
-  f.bg = bg
-  edges(f, edge or C.cardEdge)
+  f.bg = round(f, "BACKGROUND"); f.bg:SetColorTexture(C.card[1], C.card[2], C.card[3], 1)
+  f.line = round(f, "BORDER", true)
+  local e = edge or C.cardEdge
+  f.line:SetColorTexture(e[1], e[2], e[3], 1)
+  function f:SetEdge(col) self.line:SetColorTexture(col[1], col[2], col[3], col[4] or 1) end
   return f
 end
 local function label(parent, text, color)
@@ -555,8 +591,8 @@ end
 local Tip = CreateFrame("Frame", "TributeETATooltip", UIParent)
 Tip:SetFrameStrata("TOOLTIP"); Tip:Hide(); Tip:SetClampedToScreen(true)
 do
-  local bg = Tip:CreateTexture(nil, "BACKGROUND"); bg:SetAllPoints(); bg:SetColorTexture(C.bg[1], C.bg[2], C.bg[3], 0.97)
-  edges(Tip, { 0.23, 0.24, 0.29 })
+  local bg = round(Tip, "BACKGROUND"); bg:SetColorTexture(C.bg[1], C.bg[2], C.bg[3], 0.97)
+  local line = round(Tip, "BORDER", true); line:SetColorTexture(0.23, 0.24, 0.29, 1)
   Tip.lines = {}
 end
 function Tip:Begin(owner, anchor)
@@ -609,7 +645,7 @@ navLine:SetPoint("TOPLEFT", NAVW, -10); navLine:SetPoint("BOTTOMLEFT", NAVW, 10)
 local navButtons = {}
 local function navButton(key, text, y)
   local b = CreateFrame("Button", nil, Main); b:SetSize(NAVW - 24, 30); b:SetPoint("TOPLEFT", 12, y)
-  local bg = b:CreateTexture(nil, "BACKGROUND"); bg:SetAllPoints(); bg:SetColorTexture(C.sel[1], C.sel[2], C.sel[3], 1); bg:Hide()
+  local bg = round(b, "BACKGROUND"); bg:SetColorTexture(C.sel[1], C.sel[2], C.sel[3], 1); bg:Hide()
   b.bg = bg
   b.text = fs(b, F_SEMI, 13, C.muted); b.text:SetPoint("LEFT", 12, 0); b.text:SetText(text)
   b.key = key
@@ -633,10 +669,10 @@ local who = fs(content, F_SEMI, 12, C.dim); who:SetPoint("TOPLEFT", 0, -4)
 local rangeButtons = {}
 local rangeBox = CreateFrame("Frame", nil, content); rangeBox:SetSize(210, 26); rangeBox:SetPoint("TOPRIGHT", -26, 0)
 do
-  local bg = rangeBox:CreateTexture(nil, "BACKGROUND"); bg:SetAllPoints(); bg:SetColorTexture(C.card[1], C.card[2], C.card[3], 1)
+  local bg = round(rangeBox, "BACKGROUND"); bg:SetColorTexture(C.card[1], C.card[2], C.card[3], 1)
   for i, k in ipairs({ "today", "week", "all" }) do
     local b = CreateFrame("Button", nil, rangeBox); b:SetSize(68, 22); b:SetPoint("LEFT", 2 + (i - 1) * 69, 0)
-    local s = b:CreateTexture(nil, "ARTWORK"); s:SetAllPoints(); s:SetColorTexture(0.15, 0.16, 0.2, 1); b.sel = s
+    local s = round(b, "ARTWORK", nil, 5); s:SetColorTexture(0.15, 0.16, 0.2, 1); b.sel = s
     b.text = fs(b, F_SEMI, 12); b.text:SetPoint("CENTER")
     b.key = k
     b:SetScript("OnClick", function() DB.range = k; refreshAll() end)
@@ -690,9 +726,9 @@ local function runTooltip(row, r)
   Tip:Line(T("run"):format(r.n) .. "  ·  " .. date("%d/%m %H:%M", r.start), C.gold, nil, nil, F_BOLD, 11)
   if not r.tribute then Tip:Line(T("notTribute"), C.dim) end
   local diff = ""
-  if avgForColor and r.tribute then local d = r.duration - avgForColor; diff = "  " .. T("vsAvg"):format((d < 0 and "−" or "+") .. dur(math.abs(d))) end
+  if avgForColor and r.tribute then local d = r.duration - avgForColor; diff = "  " .. T("vsAvg"):format((d < 0 and "-" or "+") .. dur(math.abs(d))) end
   Tip:Line(cap(T("colTime")), C.muted, dur(r.duration) .. diff, (avgForColor and r.duration <= avgForColor) and C.green or C.text)
-  Tip:Line(cap(T("colGold")), C.muted, money((r.money or 0) + (r.lootValue or 0), true) .. "  −" .. money(r.cost or 0, true) .. "  =  " .. money(r.net or 0, true), C.text)
+  Tip:Line(cap(T("colGold")), C.muted, money((r.money or 0) + (r.lootValue or 0), true) .. "  -" .. money(r.cost or 0, true) .. "  =  " .. money(r.net or 0, true), C.text)
   Tip:Line(T("choRush"), C.muted, r.cho or T("unknown"))
   local d = r.deaths or 0
   Tip:Line(cap(T("colDead")), C.muted, d == 0 and T("deaths0") or (d == 1 and T("deaths1") or T("deathsN"):format(d)), d > 0 and C.red or C.green)
@@ -705,7 +741,7 @@ end
 for i = 1, ROWS do
   local r = CreateFrame("Button", nil, list); r:SetHeight(ROWH)
   r:SetPoint("TOPLEFT", 1, -29 - (i - 1) * ROWH); r:SetPoint("TOPRIGHT", -1, -29 - (i - 1) * ROWH)
-  local sel = r:CreateTexture(nil, "BACKGROUND"); sel:SetAllPoints(); sel:SetColorTexture(C.sel[1], C.sel[2], C.sel[3], 1); sel:Hide(); r.sel = sel
+  local sel = round(r, "BACKGROUND", nil, 4); sel:SetColorTexture(C.sel[1], C.sel[2], C.sel[3], 1); sel:Hide(); r.sel = sel
   local hl = r:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(); hl:SetColorTexture(1, 1, 1, 0.04)
   local mark = r:CreateTexture(nil, "ARTWORK"); mark:SetPoint("TOPLEFT"); mark:SetPoint("BOTTOMLEFT"); mark:SetWidth(2); mark:SetColorTexture(1, 0.82, 0.29, 1); mark:Hide(); r.mark = mark
   local line = r:CreateTexture(nil, "BORDER"); line:SetColorTexture(0.12, 0.13, 0.17, 1); line:SetHeight(1); line:SetPoint("BOTTOMLEFT"); line:SetPoint("BOTTOMRIGHT")
@@ -985,14 +1021,14 @@ local function updateSmall(S)
   if RUN then
     smRun:SetText(T("run"):format(RUN.n) .. "  ·  " .. dur(now() - RUN.start))
     smRows[1].v:SetText(money((RUN.money or 0) + (RUN.lootValue or 0), true))
-  else smRun:SetText(""); smRows[1].v:SetText("–") end
+  else smRun:SetText(""); smRows[1].v:SetText("-") end
   smToday:SetText(T("todayN"):format(S.runs))
   smRows[1].k:SetText(T("thisRun"))
   local last
   for _, r in ipairs(DB.runs) do if r.tribute then last = r break end end
-  smRows[2].k:SetText(T("lastRun")); smRows[2].v:SetText(last and (dur(last.duration) .. "  ·  " .. money(last.net or 0, true)) or "–")
-  smRows[3].k:SetText(T("average")); smRows[3].v:SetText(S.avg and (dur(S.avg) .. "  ·  " .. money(S.net / math.max(1, S.runs), true)) or "–")
-  smRows[4].k:SetText(T("netHour")); smRows[4].v:SetText(S.runs > 0 and money(S.perHour, true) or "–")
+  smRows[2].k:SetText(T("lastRun")); smRows[2].v:SetText(last and (dur(last.duration) .. "  ·  " .. money(last.net or 0, true)) or "-")
+  smRows[3].k:SetText(T("average")); smRows[3].v:SetText(S.avg and (dur(S.avg) .. "  ·  " .. money(S.net / math.max(1, S.runs), true)) or "-")
+  smRows[4].k:SetText(T("netHour")); smRows[4].v:SetText(S.runs > 0 and money(S.perHour, true) or "-")
   smRows[4].v:SetTextColor(C.gold[1], C.gold[2], C.gold[3])
 end
 
@@ -1107,7 +1143,7 @@ mmb:SetScript("OnEnter", function(self)
   Tip:Begin(self, "BOTTOM")
   Tip:Line("Tribute|cffffd24aETA|r", C.text, nil, nil, F_BOLD, 13)
   Tip:Line(T("tRuns"), C.muted, tostring(S.runs))
-  Tip:Line(T("tAvg"), C.muted, S.avg and dur(S.avg) or "–")
+  Tip:Line(T("tAvg"), C.muted, S.avg and dur(S.avg) or "-")
   Tip:Line(T("tPerHour"), C.muted, money(S.perHour, true), C.gold)
   Tip:Line((T("mmTip"):gsub("\n", "  ·  ")), C.faint, nil, nil, F_SEMI, 10)
   Tip:Done()
@@ -1142,7 +1178,7 @@ refreshAll = function()
   if Main:IsShown() and DB.page == "runs" then
     local tv = {
       { T("tRuns"), tostring(S.runs), T("total"):format(longDur(S.time)), C.text },
-      { T("tAvg"), S.avg and dur(S.avg) or "–", S.best and T("best"):format(dur(S.best)) or "", C.text },
+      { T("tAvg"), S.avg and dur(S.avg) or "-", S.best and T("best"):format(dur(S.best)) or "", C.text },
       { T("tGold"), money(S.gold, true), T("beforeCost"), C.text },
       { T("tNet"), (S.net >= 0 and "+" or "") .. money(S.net, true), S.runs > 0 and T("perRun"):format(money(S.net / S.runs, true)) or "", C.green },
       { T("tPerHour"), money(S.perHour, true), S.bestHour > 0 and T("bestHour"):format(money(S.bestHour, true)) or "", C.gold },
@@ -1170,15 +1206,15 @@ refreshAll = function()
         local fast = tr and S.avg and r.duration <= S.avg
         local c3 = not tr and C.dim or fast and C.green or C.text
         cells[3]:SetTextColor(c3[1], c3[2], c3[3])
-        cells[4]:SetText(tr and money((r.money or 0) + (r.lootValue or 0), true) or "–")
-        cells[5]:SetText(tr and money(r.cost or 0, true) or "–"); cells[5]:SetTextColor(C.muted[1], C.muted[2], C.muted[3])
-        cells[6]:SetText(tr and money(r.net or 0, true) or "–"); cells[6]:SetTextColor(C.green[1], C.green[2], C.green[3])
+        cells[4]:SetText(tr and money((r.money or 0) + (r.lootValue or 0), true) or "-")
+        cells[5]:SetText(tr and money(r.cost or 0, true) or "-"); cells[5]:SetTextColor(C.muted[1], C.muted[2], C.muted[3])
+        cells[6]:SetText(tr and money(r.net or 0, true) or "-"); cells[6]:SetTextColor(C.green[1], C.green[2], C.green[3])
         local d = r.deaths or 0
-        cells[7]:SetText(d > 0 and d or "–"); local dc = d > 0 and C.red or C.faint; cells[7]:SetTextColor(dc[1], dc[2], dc[3])
+        cells[7]:SetText(d > 0 and d or "-"); local dc = d > 0 and C.red or C.faint; cells[7]:SetTextColor(dc[1], dc[2], dc[3])
         local best = r.items and r.items[1]
         if not tr then cells[8]:SetText(T("notTribute")); cells[8]:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
         elseif best then cells[8]:SetText(best.name or "?"); cells[8]:SetTextColor(qualityColor(best.q))
-        else cells[8]:SetText("–"); cells[8]:SetTextColor(C.faint[1], C.faint[2], C.faint[3]) end
+        else cells[8]:SetText("-"); cells[8]:SetTextColor(C.faint[1], C.faint[2], C.faint[3]) end
         row.sel:SetShown(r == selected); row.mark:SetShown(r == selected)
         row:Show()
       else row:Hide() end

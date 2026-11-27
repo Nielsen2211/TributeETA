@@ -3,7 +3,7 @@
 ## Notes: Dire Maul tribute runs: a consumable bar, a checklist, Kromcrush and Cho'Rush reminders, and a run-by-run tracker with gold, loot, consumables, deaths and split times.
 ## Notes-daDK: Dire Maul tribute-runs: consumable-bar, tjekliste, Kromcrush- og Cho'Rush-påmindelser og en run-for-run-tracker med guld, loot, consumables, dødsfald og tider.
 ## Author: Rasmus
-## Version: 1.0.0
+## Version: 1.0.1
 ## IconTexture: Interface\AddOns\TributeETA\Textures\Logo
 ## SavedVariablesPerCharacter: TributeETADB
 TributeETA.lua
