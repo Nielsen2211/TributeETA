@@ -37,7 +37,7 @@ local LOC = {
   en = {
     runs = "Runs", cons = "Consumables", loot = "Loot", settings = "Settings", today = "Today", week = "7 days", all = "All",
     tRuns = "RUNS", tAvg = "AVG. TIME", tGold = "GOLD", tNet = "NET", tPerHour = "NET / HOUR", tDeaths = "DEATHS",
-    total = "%s total", best = "best %s", beforeCost = "before consumables", perRun = "%s per run", bestHour = "best run: %s/h", inRuns = "in %d of %d runs",
+    total = "%s total", best = "best %s", beforeCost = "before costs", perRun = "%s per run", bestHour = "best run: %s/h", inRuns = "in %d of %d runs", noTribN = "+ %d without tribute",
     colStart = "START", colTime = "TIME", colGold = "GOLD", colUsed = "USED", colNet = "NET", colDead = "DIED", colItem = "BEST ITEM",
     legend = "Green time = faster than your average  ·  click a run for details", noRuns = "No tribute runs yet. Enter Dire Maul North and kill King Gordok.",
     run = "RUN %d", choRush = "Cho'Rush", deaths0 = "no deaths", deaths1 = "died once", deathsN = "died %d times", unknown = "unknown",
@@ -50,20 +50,20 @@ local LOC = {
     kreeg = "Buy Kreeg's Stout Beatdown from Stomper Kreeg (%d left).",
     choMage = "Mage: the easy one. Just stay out of his spells.", choShaman = "Shaman: drains his mana and kills his totems; he heals King Gordok.",
     choPriest = "Priest: the hard one. Use the pillars against Mind Blast; he shields King Gordok.",
-    barTipUse = "Click: use  ·  Right-click: settings", active = "Active  ·  %s left", runsOut = "Runs out in %s", needUse = "Missing: use it before King Gordok",
-    noneBags = "None in your bags", inBags = "%d in your bags", perRunUse = "Used per run", ahPrice = "Price", petHappy = "Happy", petOkS = "Out", petNone = "Not out",
+    barTipUse = "Click: use  ·  Right-click: settings", barTipActive = "Already active: double-click to use another", armed = "Click again to use another", active = "Active  ·  %s left", runsOut = "Runs out in %s", needUse = "Missing: use it before you go in",
+    noneBags = "None in your bags", inBags = "%d in your bags", perRunUse = "Used per run", ahPrice = "Price", petHappy = "Happy", petOkS = "Out", petNone = "Not out", barSlots = "SHOW ON THE BAR", slotOn = "Shown on the bar", slotOff = "Hidden from the bar", slotClick = "Click to show or hide",
     small = "Tribute", thisRun = "This run", lastRun = "Last run", average = "Average", netHour = "Net / hour", todayN = "%d today",
-    setBar = "Show the consumable bar", setBarAlways = "Show the bar outside Dire Maul too", setSmall = "Show the small window", setCheck = "Checklist when entering Dire Maul",
-    setRemind = "Kromcrush and Cho'Rush reminders", setLock = "Lock windows", setMinimap = "Minimap button", language = "Language: English", done = "Done",
+    setBar = "Show the consumable bar", setBarAlways = "Show the bar everywhere (not only at Dire Maul)", setSmall = "Show the small window", setCheck = "Checklist at the Dire Maul entrance",
+    setRemind = "Kromcrush and Cho'Rush reminders", setLock = "Lock windows", setMinimap = "Minimap button", setSea = "Own button for Large Seaforium Charge", seaTip = "Click: use  ·  Shift-drag: move  ·  Corner: resize  ·  Right-click: settings", setChat = "Run messages in chat", setVertical = "Bar goes down (vertical)", barSize = "Bar size", checkSize = "Checklist size", language = "Language: English", btnCheck = "Open checklist", btnReset = "Reset window positions", btnResetTip = "Moves the bar, the small window and this window back to where they started.", btnCheckTip = "Checks your bags and buffs before a run.", done = "Done",
     mmTip = "Left-click: statistics\nRight-click: settings\nDrag: move", hidden = "Hidden. Type /tribute to open it again.",
-    help = "/tribute: statistics  ·  /tribute bar  ·  /tribute small  ·  /tribute check  ·  /tribute reset  ·  /tribute da|en",
-    started = "Run %d started.", saved = "Run %d saved: %s, net %s.", resumed = "Run %d continues.",
+    help = "/tribute opens this window  ·  right-click an icon on the bar: settings",
+    started = "Run %d started.", saved = "Run %d saved: %s, net %s.", resumed = "Run %d continues.", merged = "Same Dire Maul as run %d: it continues.",
     hourCount = "%d runs in the last hour", lockout = "Instance limit: you have entered %d in the last hour.",
   },
   da = {
     runs = "Runs", cons = "Consumables", loot = "Loot", settings = "Indstillinger", today = "I dag", week = "7 dage", all = "Alt",
     tRuns = "RUNS", tAvg = "GNS. TID", tGold = "GULD", tNet = "NETTO", tPerHour = "NETTO / TIME", tDeaths = "DØDSFALD",
-    total = "%s i alt", best = "bedste %s", beforeCost = "før forbrug", perRun = "%s pr. run", bestHour = "bedste run: %s/t", inRuns = "i %d af %d runs",
+    total = "%s i alt", best = "bedste %s", beforeCost = "før forbrug", perRun = "%s pr. run", bestHour = "bedste run: %s/t", inRuns = "i %d af %d runs", noTribN = "+ %d uden tribute",
     colStart = "START", colTime = "TID", colGold = "GULD", colUsed = "BRUGT", colNet = "NETTO", colDead = "DØD", colItem = "BEDSTE ITEM",
     legend = "Grøn tid = hurtigere end dit gennemsnit  ·  klik et run for detaljer", noRuns = "Ingen tribute-runs endnu. Gå ind i Dire Maul North og dræb King Gordok.",
     run = "RUN %d", choRush = "Cho'Rush", deaths0 = "ingen dødsfald", deaths1 = "døde 1 gang", deathsN = "døde %d gange", unknown = "ukendt",
@@ -76,20 +76,20 @@ local LOC = {
     kreeg = "Køb Kreeg's Stout Beatdown hos Stomper Kreeg (%d tilbage).",
     choMage = "Mage: den lette. Undgå bare hans spells.", choShaman = "Shaman: drain hans mana og dræb totems; han healer King Gordok.",
     choPriest = "Priest: den svære. Brug søjlerne mod Mind Blast; han shielder King Gordok.",
-    barTipUse = "Klik: brug  ·  Højreklik: indstillinger", active = "Aktiv  ·  %s tilbage", runsOut = "Løber ud om %s", needUse = "Mangler: brug den før King Gordok",
-    noneBags = "Ingen i tasken", inBags = "%d i tasken", perRunUse = "Brugt pr. run", ahPrice = "Pris", petHappy = "Glad", petOkS = "Ude", petNone = "Ikke ude",
+    barTipUse = "Klik: brug  ·  Højreklik: indstillinger", barTipActive = "Allerede aktiv: dobbeltklik for at bruge en ny", armed = "Klik igen for at bruge en ny", active = "Aktiv  ·  %s tilbage", runsOut = "Løber ud om %s", needUse = "Mangler: brug den før du går ind",
+    noneBags = "Ingen i tasken", inBags = "%d i tasken", perRunUse = "Brugt pr. run", ahPrice = "Pris", petHappy = "Glad", petOkS = "Ude", petNone = "Ikke ude", barSlots = "VIS PÅ BAREN", slotOn = "Vises på baren", slotOff = "Skjult fra baren", slotClick = "Klik for at vise eller skjule",
     small = "Tribute", thisRun = "Dette run", lastRun = "Sidste run", average = "Gennemsnit", netHour = "Netto / time", todayN = "%d i dag",
-    setBar = "Vis consumable-baren", setBarAlways = "Vis baren uden for Dire Maul også", setSmall = "Vis det lille vindue", setCheck = "Tjekliste når du går ind i Dire Maul",
-    setRemind = "Kromcrush- og Cho'Rush-påmindelser", setLock = "Lås vinduerne", setMinimap = "Minimap-knap", language = "Sprog: Dansk", done = "Færdig",
+    setBar = "Vis consumable-baren", setBarAlways = "Vis baren overalt (ikke kun ved Dire Maul)", setSmall = "Vis det lille vindue", setCheck = "Tjekliste ved indgangen til Dire Maul",
+    setRemind = "Kromcrush- og Cho'Rush-påmindelser", setLock = "Lås vinduerne", setMinimap = "Minimap-knap", setSea = "Egen knap til Large Seaforium Charge", seaTip = "Klik: brug  ·  Shift-træk: flyt  ·  Hjørnet: størrelse  ·  Højreklik: indstillinger", setChat = "Run-beskeder i chatten", setVertical = "Baren går nedad (lodret)", barSize = "Barens størrelse", checkSize = "Tjeklistens størrelse", language = "Sprog: Dansk", btnCheck = "Åbn tjeklisten", btnReset = "Nulstil vinduernes placering", btnResetTip = "Flytter baren, det lille vindue og dette vindue tilbage til start.", btnCheckTip = "Tjekker taske og buffs før et run.", done = "Færdig",
     mmTip = "Venstreklik: statistik\nHøjreklik: indstillinger\nTræk: flyt", hidden = "Skjult. Skriv /tribute for at åbne den igen.",
-    help = "/tribute: statistik  ·  /tribute bar  ·  /tribute small  ·  /tribute check  ·  /tribute reset  ·  /tribute da|en",
-    started = "Run %d startet.", saved = "Run %d gemt: %s, netto %s.", resumed = "Run %d fortsætter.",
+    help = "/tribute åbner dette vindue  ·  højreklik et ikon på baren: indstillinger",
+    started = "Run %d startet.", saved = "Run %d gemt: %s, netto %s.", resumed = "Run %d fortsætter.", merged = "Samme Dire Maul som run %d: det fortsætter.",
     hourCount = "%d runs den seneste time", lockout = "Instance-grænse: du er gået ind %d gange den seneste time.",
   },
 }
 local function T(k) return (LOC[(DB and DB.lang) or "en"] or LOC.en)[k] or LOC.en[k] or k end
 
-local defaults = { lang = "en", bar = true, barAlways = false, small = true, check = true, remind = true, locked = false, minimap = true, mmAngle = 200, range = "today", page = "runs", pos = {} }
+local defaults = { lang = "en", bar = true, barAlways = false, small = true, check = true, remind = true, locked = false, minimap = true, seaBtn = true, mmAngle = 200, range = "today", page = "runs", pos = {} }
 
 -- ---------------------------------------------------------------- helpers
 local function secret(v) return type(issecretvalue) == "function" and issecretvalue(v) or false end
@@ -97,12 +97,26 @@ local function plain(v) if secret(v) then return nil end return v end
 local function combat() return InCombatLockdown and InCombatLockdown() end
 local function say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cffffd24aTributeETA|r: " .. msg) end
 local function now() return time() end
+-- run news (started, saved, continues): only in chat if you turn it on in settings
+local function note(msg) if DB and DB.chat then say(msg) end end
 
 local function npcID(guid)
   guid = plain(guid)
   if type(guid) ~= "string" then return nil end
   local kind, _, _, _, _, id = strsplit("-", guid)
   if kind == "Creature" or kind == "Vehicle" then return tonumber(id) end
+end
+-- A creature's GUID carries the id of the instance copy it lives in (the 5th part). After a
+-- reset the copy is new, so the id changes: that tells one run from the next.
+local DBG = { cleu = 0 }   -- for /tribute debug
+local function zoneOf(guid)
+  guid = plain(guid)
+  if type(guid) ~= "string" then return nil end
+  local kind, _, _, _, zone = strsplit("-", guid)
+  if kind == "Creature" or kind == "Vehicle" then
+    zone = tonumber(zone)
+    if zone and zone > 0 then return zone end
+  end
 end
 local function unitNpc(unit)
   local ok, g = pcall(UnitGUID, unit)
@@ -115,7 +129,8 @@ local function money(c, short)
   c = math.abs(c)
   local g, s = math.floor(c / 10000), math.floor(c / 100) % 100
   local txt
-  if short or g >= 100 then txt = (g > 0 and (BreakUpLargeNumbers and BreakUpLargeNumbers(g) or g) .. "g") or (s .. "s")
+  if c == 0 then txt = "0g"
+  elseif short or g >= 100 then txt = (g > 0 and (BreakUpLargeNumbers and BreakUpLargeNumbers(g) or g) .. "g") or (s .. "s")
   elseif g > 0 then txt = g .. "g " .. s .. "s"
   else txt = s .. "s" end
   return (neg and "-" or "") .. txt
@@ -279,6 +294,17 @@ local function inDM()
   if not ok then return false end
   return kind == "party" and (id == DM_INSTANCE or (type(name) == "string" and name:find("Dire Maul", 1, true) ~= nil))
 end
+-- outside, at the Dire Maul ruins in Feralas: the place to buff up before you go in
+local OUTSIDE = { "Dire Maul", "The Maul", "Broken Commons", "Gordok's Seat" }
+local function atEntrance()
+  if inDM() then return false end
+  local ok, sub = pcall(GetSubZoneText)
+  sub = ok and plain(sub)
+  if type(sub) ~= "string" or sub == "" then return false end
+  for _, n in ipairs(OUTSIDE) do if sub:find(n, 1, true) then return true end end
+  return false
+end
+local function nearDM() return inDM() or atEntrance() end
 
 local refreshAll -- set below
 local Alert, CheckList -- reminder and checklist frames, set below
@@ -287,16 +313,18 @@ local LOOT_PATTERNS
 local function newRun()
   local n = (DB.count or 0) + 1
   DB.count = n
-  RUN = { n = n, start = now(), last = now(), money = 0, gold0 = GetMoney(), lootValue = 0, items = {}, used = {}, cost = 0, deaths = 0, petDeaths = 0 }
+  -- v: the run's data version, so later features know what an old run has
+  RUN = { v = 2, n = n, start = now(), last = now(), money = 0, gold0 = GetMoney(), lootValue = 0, items = {}, used = {}, usedCost = {}, cost = 0, deaths = 0, petDeaths = 0,
+    level = UnitLevel("player"), class = select(2, UnitClass("player")) }
   DB.active = RUN
   scanBags()
   RUN.snap = {}
   for k, v in pairs(BAG.count) do RUN.snap[k] = v end
-  say(T("started"):format(n))
+  note(T("started"):format(n))
   -- instance limit: count the runs that started in the last hour
   local h = 0
   for _, r in ipairs(DB.runs) do if r.start and now() - r.start < 3600 then h = h + 1 end end
-  if h >= 4 then say(T("lockout"):format(h + 1)) end
+  if h >= 4 and UIErrorsFrame then UIErrorsFrame:AddMessage(T("lockout"):format(h + 1), 1, 0.82, 0.29) end
 end
 
 local function finishRun()
@@ -307,13 +335,12 @@ local function finishRun()
   r.duration = r["end"] - r.start
   if r.duration < 120 and not r.kill then return end -- just walked in and out
   r.tribute = r.kill ~= nil
-  table.sort(r.items, function(a, b) return (a.value or 0) > (b.value or 0) end)
-  while #r.items > 12 do table.remove(r.items) end
+  table.sort(r.items, function(a, b) return (a.value or 0) > (b.value or 0) end)   -- every item is kept
   r.snap = nil
   r.net = (r.money or 0) + (r.lootValue or 0) - (r.cost or 0)
   table.insert(DB.runs, 1, r)
-  while #DB.runs > 800 do table.remove(DB.runs) end
-  if r.tribute then say(T("saved"):format(r.n, dur(r.duration), money(r.net, true))) end
+  while #DB.runs > 5000 do table.remove(DB.runs) end   -- years of runs; only the very oldest go
+  if r.tribute then note(T("saved"):format(r.n, dur(r.duration), money(r.net, true))) end
   if refreshAll then refreshAll() end
 end
 
@@ -371,6 +398,45 @@ local function gordokDied()
   if DB.remind and Alert then Alert:ShowKrom() end
 end
 
+-- the run saved last was in this same instance copy: it was one run, cut in two
+local function mergeLast(last)
+  local r = RUN
+  if DB.count == r.n then DB.count = DB.count - 1 end   -- the number the new run took goes back
+  r.start, r.n = last.start, last.n
+  for _, k in ipairs({ "money", "lootValue", "cost", "deaths", "petDeaths" }) do r[k] = (r[k] or 0) + (last[k] or 0) end
+  for k, v in pairs(last.used or {}) do r.used[k] = (r.used[k] or 0) + v end
+  r.usedCost = r.usedCost or {}
+  for k, v in pairs(last.usedCost or {}) do r.usedCost[k] = (r.usedCost[k] or 0) + v end
+  for _, it in ipairs(last.items or {}) do
+    local found
+    for _, mine in ipairs(r.items) do if mine.link == it.link then mine.count = mine.count + it.count; mine.value = mine.value + it.value; found = true break end end
+    if not found then table.insert(r.items, it) end
+  end
+  for _, k in ipairs({ "pull", "kill", "cho", "krom" }) do if r[k] == nil then r[k] = last[k] end end
+  table.remove(DB.runs, 1)
+  note(T("merged"):format(r.n))
+end
+local zoneSeen, zoneSeenN = nil, 0
+local function noteZone(guid)
+  if not RUN or not inDM() then return end
+  local z = zoneOf(guid)
+  if not z then return end
+  -- the same id twice in a row before we trust it (a stray GUID can come from elsewhere)
+  if z == zoneSeen then zoneSeenN = zoneSeenN + 1 else zoneSeen, zoneSeenN = z, 1 end
+  if zoneSeenN < 2 then return end
+  if not RUN.zone then
+    RUN.zone = z
+    local last = DB.runs[1]
+    if last and last.zone == z and now() - (last["end"] or 0) < 3600 then mergeLast(last) end
+  elseif RUN.zone ~= z and RUN.back then
+    -- you went out and came back into a new copy (a reset we did not see): a new run
+    finishRun()
+    newRun()
+    RUN.zone = z
+  end
+  if RUN then RUN.back = nil end
+end
+
 -- looks at the units the game lets us see: target, focus, mouseover, boss frames and nameplates
 local function scanUnits()
   if not RUN then return end
@@ -381,6 +447,8 @@ local function scanUnits()
   end
   for _, u in ipairs(units) do
     if UnitExists(u) then
+      local okG, g = pcall(UnitGUID, u)
+      if okG then noteZone(g) end
       local id = unitNpc(u)
       if id == NPC.GORDOK then
         local ok1, dead = pcall(UnitIsDead, u)
@@ -406,7 +474,10 @@ local function bagChanged()
       if after < before then
         local used = before - after
         RUN.used[c.key] = (RUN.used[c.key] or 0) + used
-        RUN.cost = (RUN.cost or 0) + price(BAG.item[c.key] or (c.ids and c.ids[1])) * used
+        local p = price(BAG.item[c.key] or (c.ids and c.ids[1])) * used
+        RUN.cost = (RUN.cost or 0) + p
+        RUN.usedCost = RUN.usedCost or {}
+        RUN.usedCost[c.key] = (RUN.usedCost[c.key] or 0) + p
       end
       RUN.snap[c.key] = after
     end
@@ -417,17 +488,22 @@ local function checkZone()
   local inside = inDM()
   if inside then
     if RUN then
-      if RUN.away then RUN.away = nil; say(T("resumed"):format(RUN.n)) end
+      if RUN.away or (RUN.out and now() - RUN.out > 20) then note(T("resumed"):format(RUN.n)) end
+      if RUN.out then RUN.back = true end
+      RUN.away, RUN.out = nil, nil
     else
       newRun()
-      if DB.check and CheckList then C_Timer.After(1.5, function() CheckList:Open() end) end
+      if DB.check and CheckList and now() - (DB.checkShown or 0) > 900 then C_Timer.After(1.5, function() CheckList:Open() end) end
     end
     RUN.last = now()
+  elseif atEntrance() and not RUN then
+    if DB.check and CheckList and now() - (DB.checkShown or 0) > 900 then C_Timer.After(0.5, function() CheckList:Open() end) end
   elseif RUN then
-    -- dead and running back from the graveyard: the run is paused, not over
-    if UnitIsDeadOrGhost("player") then RUN.away = true
-    elseif not RUN.away then finishRun()
-    elseif now() - (RUN.last or 0) > 1200 then finishRun() end
+    -- outside: dead and running back, or a short trip out (or the game briefly not saying
+    -- "Dire Maul" while zoning) - the run waits. It ends on an instance reset, or when you
+    -- stay out: 5 minutes alive, 20 minutes dead.
+    if UnitIsDeadOrGhost("player") then RUN.away = true end
+    RUN.out = RUN.out or now()
   end
   if refreshAll then refreshAll() end
 end
@@ -443,6 +519,9 @@ local function stats()
   for _, r in ipairs(DB.runs) do
     if inRange(r) then
       S.list[#S.list + 1] = r
+      S.all = (S.all or 0) + 1
+      S.allDeaths = (S.allDeaths or 0) + (r.deaths or 0)
+      if (r.deaths or 0) > 0 then S.allDeathRuns = (S.allDeathRuns or 0) + 1 end
       if r.tribute then
         S.runs = S.runs + 1
         S.time = S.time + r.duration
@@ -579,6 +658,18 @@ local function place(f, key, ...)
   local p = DB.pos[key]
   if p then f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", p[1], p[2]) else f:SetPoint(...) end
 end
+local function applyScale(f, key, sc)
+  sc = sc or 1
+  local old = f:GetScale()
+  if math.abs(old - sc) < 0.001 then return end
+  local l, t = f:GetLeft(), f:GetTop()
+  f:SetScale(sc)
+  if l and t and DB.pos[key] then
+    l, t = l * old / sc, t * old / sc
+    DB.pos[key] = { l, t }
+    f:ClearAllPoints(); f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t)
+  end
+end
 local function bar4(parent, w)
   local track = parent:CreateTexture(nil, "ARTWORK"); track:SetHeight(4); track:SetWidth(w); track:SetColorTexture(0.15, 0.16, 0.2, 1)
   local fill = parent:CreateTexture(nil, "OVERLAY"); fill:SetHeight(4); fill:SetPoint("LEFT", track, "LEFT"); fill:SetColorTexture(1, 0.82, 0.29, 1)
@@ -694,15 +785,15 @@ local tiles = {}
 for i = 1, 6 do
   local t = card(P); t:SetSize(96, 54); t:SetPoint("TOPLEFT", (i - 1) * 105, 0)
   t:SetEdge({ C.card[1], C.card[2], C.card[3] })
-  t.k = label(t, ""); t.k:SetPoint("TOPLEFT", 9, -8)
-  t.v = fs(t, F_BOLD, 15); t.v:SetPoint("TOPLEFT", 9, -21)
-  t.s = fs(t, F_SEMI, 10, C.dim); t.s:SetPoint("TOPLEFT", 9, -39)
+  t.k = label(t, ""); t.k:SetPoint("TOPLEFT", 9, -8); t.k:SetWidth(80)
+  t.v = fs(t, F_BOLD, 15); t.v:SetPoint("TOPLEFT", 9, -21); t.v:SetWidth(80)
+  t.s = fs(t, F_SEMI, 10, C.dim); t.s:SetPoint("TOPLEFT", 9, -39); t.s:SetWidth(80)
   tiles[i] = t
 end
 
 local DETW = 210
 local list = card(P); list:SetPoint("TOPLEFT", 0, -64); list:SetPoint("BOTTOMRIGHT", -(DETW + 10), 0)
-local COLS = { { "#", 18 }, { "colStart", 36 }, { "colTime", 38 }, { "colGold", 42 }, { "colUsed", 38 }, { "colNet", 42 }, { "colDead", 26 }, { "colItem", 0 } }
+local COLS = { { "#", 18 }, { "colStart", 36 }, { "colTime", 50 }, { "colGold", 42 }, { "colUsed", 38 }, { "colNet", 42 }, { "colDead", 26 }, { "colItem", 0 } }
 local heads = {}
 do
   local x = 10
@@ -728,7 +819,7 @@ local function runTooltip(row, r)
   local diff = ""
   if avgForColor and r.tribute then local d = r.duration - avgForColor; diff = "  " .. T("vsAvg"):format((d < 0 and "-" or "+") .. dur(math.abs(d))) end
   Tip:Line(cap(T("colTime")), C.muted, dur(r.duration) .. diff, (avgForColor and r.duration <= avgForColor) and C.green or C.text)
-  Tip:Line(cap(T("colGold")), C.muted, money((r.money or 0) + (r.lootValue or 0), true) .. "  -" .. money(r.cost or 0, true) .. "  =  " .. money(r.net or 0, true), C.text)
+  Tip:Line(cap(T("colGold")), C.muted, money((r.money or 0) + (r.lootValue or 0), true) .. ((r.cost or 0) > 0 and ("  -" .. money(r.cost, true) .. "  =  " .. money(r.net or 0, true)) or ""), C.text)
   Tip:Line(T("choRush"), C.muted, r.cho or T("unknown"))
   local d = r.deaths or 0
   Tip:Line(cap(T("colDead")), C.muted, d == 0 and T("deaths0") or (d == 1 and T("deaths1") or T("deathsN"):format(d)), d > 0 and C.red or C.green)
@@ -880,11 +971,13 @@ for i = 1, 14 do
 end
 
 -- ---- settings page
+local setSecure
+local function slotHidden(c) return DB and DB.hide and DB.hide[c.key] end
 local PS = page("settings")
 local setCard = card(PS); setCard:SetAllPoints()
 local toggles = {}
 local function toggle(i, key, onChange)
-  local r = CreateFrame("Button", nil, setCard); r:SetHeight(28); r:SetPoint("TOPLEFT", 16, -14 - (i - 1) * 32); r:SetPoint("RIGHT", -16, 0)
+  local r = CreateFrame("Button", nil, setCard); r:SetHeight(24); r:SetPoint("TOPLEFT", 16, -10 - (i - 1) * 26); r:SetPoint("RIGHT", -16, 0)
   r.text = fs(r, F_SEMI, 13); r.text:SetPoint("LEFT")
   local off = r:CreateTexture(nil, "ARTWORK"); off:SetSize(32, 18); off:SetPoint("RIGHT"); off:SetTexture(TEX .. "ToggleOff"); off:SetTexCoord(0, 1, 0, 36 / 64)
   local on = r:CreateTexture(nil, "ARTWORK"); on:SetAllPoints(off); on:SetTexture(TEX .. "ToggleOn"); on:SetTexCoord(0, 1, 0, 36 / 64)
@@ -900,16 +993,68 @@ local function pill(parent, w)
   b:SetScript("OnLeave", function() b.text:SetTextColor(C.text[1], C.text[2], C.text[3]) end)
   return b
 end
+local function stepper(x, key, apply)
+  local head = label(setCard, ""); head:SetPoint("TOPLEFT", x, -282)
+  local minus = pill(setCard, 26); minus:SetPoint("TOPLEFT", x, -298); minus.text:SetText("-")
+  local val = fs(setCard, F_BOLD, 12); val:SetPoint("LEFT", minus, "RIGHT", 6, 0); val:SetWidth(44); val:SetJustifyH("CENTER")
+  local plus = pill(setCard, 26); plus:SetPoint("LEFT", val, "RIGHT", 6, 0); plus.text:SetText("+")
+  local function set(d)
+    local v = math.floor(((DB[key] or 1) + d) * 20 + 0.5) / 20
+    DB[key] = math.max(0.5, math.min(1.5, v))
+    apply(); refreshAll()
+  end
+  minus:SetScript("OnClick", function() set(-0.05) end)
+  plus:SetScript("OnClick", function() set(0.05) end)
+  return function(text) head:SetText(text); val:SetText(math.floor((DB[key] or 1) * 100 + 0.5) .. "%") end
+end
+local barStep = stepper(16, "barScale", function() setSecure() end)
+local checkStep = stepper(220, "checkScale", function() applyScale(CheckList, "check", DB.checkScale) end)
+local slotHead = label(setCard, ""); slotHead:SetPoint("TOPLEFT", 16, -334)
+local slotBtns = {}
+for i, c in ipairs(CONS) do
+  local b = CreateFrame("Button", nil, setCard); b:SetSize(28, 28); b:SetPoint("TOPLEFT", 16 + (i - 1) * 34, -350)
+  b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetPoint("TOPLEFT", 1, -1); b.icon:SetPoint("BOTTOMRIGHT", -1, 1); b.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+  edges(b, { 0.18, 0.2, 0.24 }, "OVERLAY", 1)
+  local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(b.icon); hl:SetColorTexture(1, 1, 1, 0.12)
+  b.cons = c
+  b:SetScript("OnClick", function()
+    DB.hide = DB.hide or {}
+    DB.hide[c.key] = not DB.hide[c.key] or nil
+    setSecure(); refreshAll()
+    if b:IsMouseOver() then b:GetScript("OnEnter")(b) end
+  end)
+  b:SetScript("OnEnter", function()
+    Tip:Begin(b, "BOTTOM")
+    local id = BAG.item[c.key] or (c.ids and c.ids[1])
+    Tip:Line(c.kind == "pet" and "Pet" or (itemName(id) or c.title or c.names[1]), C.text, nil, nil, F_BOLD, 13)
+    if slotHidden(c) then Tip:Line(T("slotOff"), C.red) else Tip:Line(T("slotOn"), C.green) end
+    Tip:Line(T("slotClick"), C.faint, nil, nil, F_SEMI, 10)
+    Tip:Done()
+  end)
+  b:SetScript("OnLeave", hideTip)
+  slotBtns[i] = b
+end
 local langBtn = pill(setCard, 150); langBtn:SetPoint("BOTTOMLEFT", 16, 16)
 langBtn:SetScript("OnClick", function() DB.lang = DB.lang == "da" and "en" or "da"; refreshAll() end)
+-- the slash commands as buttons
+local function actionBtn(w, key, tipKey, cmd)
+  local b = pill(setCard, w)
+  b.key = key
+  b:SetScript("OnClick", function() SlashCmdList.TRIBUTEETA(cmd) end)
+  b:HookScript("OnEnter", function() Tip:Begin(b, "TOP"); Tip:Line(T(key), C.text, nil, nil, F_BOLD, 12); Tip:Line(T(tipKey), C.muted); Tip:Line("/tribute " .. cmd, C.faint, nil, nil, F_SEMI, 10); Tip:Done() end)
+  b:HookScript("OnLeave", hideTip)
+  return b
+end
+local checkBtn = actionBtn(150, "btnCheck", "btnCheckTip", "check"); checkBtn:SetPoint("LEFT", langBtn, "RIGHT", 8, 0)
+local resetBtn = actionBtn(200, "btnReset", "btnResetTip", "reset"); resetBtn:SetPoint("LEFT", checkBtn, "RIGHT", 8, 0)
 local helpText = fs(setCard, F_SEMI, 11, C.faint); helpText:SetPoint("BOTTOMLEFT", 16, 52); helpText:SetWidth(540); if helpText.SetWordWrap then helpText:SetWordWrap(true) end
 
 -- ---------------------------------------------------------------- consumable bar
 local Bar = CreateFrame("Frame", "TributeETABar", UIParent)
-Bar:SetSize(100, 64); Bar:SetFrameStrata("MEDIUM")
+Bar:SetSize(100, 42); Bar:SetFrameStrata("MEDIUM")
 skin(Bar)
-local barLogo = fs(Bar, F_BOLD, 12); barLogo:SetPoint("TOPLEFT", 12, -14); barLogo:SetText("T|cffffd24aETA|r")
-local barLine = Bar:CreateTexture(nil, "ARTWORK"); barLine:SetSize(14, 2); barLine:SetPoint("TOPLEFT", barLogo, "BOTTOMLEFT", 0, -4); barLine:SetColorTexture(1, 0.8, 0.35, 0.9)
+local barLogo = fs(Bar, F_BOLD, 10); barLogo:SetPoint("TOPLEFT", 10, -12); barLogo:SetText(""); barLogo:Hide()
+local barLine = Bar:CreateTexture(nil, "ARTWORK"); barLine:SetSize(12, 2); barLine:SetPoint("TOPLEFT", barLogo, "BOTTOMLEFT", 0, -3); barLine:Hide()
 local slots = {}
 local pending -- secure attribute changes wait for the end of combat
 local function slotTooltip(b)
@@ -935,53 +1080,184 @@ local function slotTooltip(b)
     local p = price(id)
     if p > 0 then Tip:Line(T("ahPrice"), C.muted, money(p)) end
   end
+  if c.kind ~= "count" and c.kind ~= "pet" and st == "ok" then Tip:Line(T("barTipActive"), C.gold, nil, nil, F_SEMI, 10) end
   Tip:Line(T("barTipUse"), C.faint, nil, nil, F_SEMI, 10)
   Tip:Done()
 end
 for i, c in ipairs(CONS) do
   local b = CreateFrame("Button", "TributeETASlot" .. i, Bar, "SecureActionButtonTemplate")
-  b:SetSize(36, 36); b:RegisterForClicks("AnyUp", "AnyDown")
+  b:SetSize(26, 26); b:RegisterForClicks("AnyUp", "AnyDown")
   b:SetAttribute("type2", "macro"); b:SetAttribute("macrotext2", "/tribute settings")
   b.cons = c
   local icon = b:CreateTexture(nil, "ARTWORK"); icon:SetPoint("TOPLEFT", 1, -1); icon:SetPoint("BOTTOMRIGHT", -1, 1); icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
   b.icon = icon
   edges(b, { 0.18, 0.2, 0.24 }, "OVERLAY", 1)
   local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(icon); hl:SetColorTexture(1, 1, 1, 0.12)
-  b.count = fs(b, F_BOLD, 11); b.count:SetPoint("BOTTOMRIGHT", -2, 2); b.count:SetJustifyH("RIGHT")
-  b.state_ = fs(Bar, F_SEMI, 10); b.state_:SetPoint("TOP", b, "BOTTOM", 0, -3); b.state_:SetJustifyH("CENTER")
-  b:SetPoint("TOPLEFT", 60 + (i - 1) * 44, -10)
+  b.count = fs(b, F_BOLD, 10); b.count:SetPoint("BOTTOMRIGHT", 0, 1)
+  -- a dark outline and shadow, so the number reads on bright icons too
+  b.count:SetFont(F_BOLD, 10, "OUTLINE"); b.count:SetShadowColor(0, 0, 0, 1); b.count:SetShadowOffset(1, -1); b.count:SetJustifyH("RIGHT")
+  b.state_ = b:CreateTexture(nil, "OVERLAY"); b.state_:SetHeight(2); b.state_:SetPoint("TOPLEFT", b, "BOTTOMLEFT", 2, -2); b.state_:SetPoint("TOPRIGHT", b, "BOTTOMRIGHT", -2, -2)
+  b:SetPoint("TOPLEFT", 46 + (i - 1) * 30, -7)
   b:SetScript("OnEnter", slotTooltip)
   b:SetScript("OnLeave", hideTip)
   slots[i] = b
 end
-Bar:SetWidth(60 + #CONS * 44 + 6)
+Bar:SetWidth(46 + #CONS * 30 + 6)
 Bar:Hide()
 movable(Bar, "bar", true)
 
-local function setSecure()
+-- A buff that is already on (food, elixir, oil, stout) needs a double-click, so a stray click
+-- doesn't waste one. The first click arms the slot for a moment; the second one uses it.
+-- Potions and other counted items use on one click. Secure attributes: out of combat only.
+local ARM = 0.6
+local function blocked(b)
+  local c = b.cons
+  if c.kind == "count" or c.kind == "pet" or b.state ~= "ok" then return false end
+  return not (b.armed and GetTime() - b.armed < ARM)
+end
+local function applyType(b)
+  if combat() then return end
+  local c = b.cons
+  local id = BAG.item[c.key]
+  if c.kind ~= "pet" and id and not blocked(b) then b:SetAttribute("type1", "item") else b:SetAttribute("type1", nil) end
+end
+for _, b in ipairs(slots) do
+  b:SetScript("PostClick", function(self, button, down)
+    if button ~= "LeftButton" or down or combat() then return end
+    if blocked(self) then
+      self.armed = GetTime()
+      applyType(self)
+      if Tip:IsShown() and Tip.owner == self then Tip:Line(T("armed"), C.gold, nil, nil, F_BOLD, 11); Tip:Done() end
+      C_Timer.After(ARM + 0.05, function() self.armed = nil; applyType(self) end)
+    else
+      self.armed = nil
+    end
+  end)
+end
+setSecure = function()
   if combat() then pending = true return end
   pending = nil
+  local n = 0
+  local down = DB and DB.barVertical
+  for _, b in ipairs(slots) do
+    b:ClearAllPoints()
+    if slotHidden(b.cons) then b:Hide()
+    else
+      if down then b:SetPoint("TOPLEFT", Bar, "TOPLEFT", 8, -8 - n * 30)
+      else b:SetPoint("TOPLEFT", Bar, "TOPLEFT", 8 + n * 30, -8) end
+      b:Show()
+      n = n + 1
+    end
+  end
+  n = math.max(1, n)
+  -- 8 around the icons, 4 between them (and room under each for its status line)
+  if down then Bar:SetSize(42, n * 30 + 12) else Bar:SetSize(n * 30 + 12, 42) end
+  if DB then applyScale(Bar, "bar", DB.barScale) end
   for _, b in ipairs(slots) do
     local c = b.cons
     local id = BAG.item[c.key]
     if c.kind ~= "pet" and id then
-      b:SetAttribute("type1", "item"); b:SetAttribute("item1", "item:" .. id)
+      b:SetAttribute("item1", "item:" .. id)
       if c.kind == "weapon" then b:SetAttribute("target-slot1", 16) else b:SetAttribute("target-slot1", nil) end
     else
-      b:SetAttribute("type1", nil); b:SetAttribute("item1", nil)
+      b:SetAttribute("item1", nil)
     end
+    applyType(b)
   end
 end
 
+-- ---------------------------------------------------------------- the Seaforium button
+-- Its own big button for the door charges: put it where you want (shift-drag) and make it the
+-- size you want (drag the corner). Secure, so moving and sizing only work out of combat.
+local Sea = CreateFrame("Button", "TributeETASeaforium", UIParent, "SecureActionButtonTemplate")
+Sea:SetSize(44, 44); Sea:SetFrameStrata("MEDIUM"); Sea:Hide()
+Sea:RegisterForClicks("AnyUp", "AnyDown")
+Sea:SetAttribute("type1", "item")
+Sea:SetAttribute("shift-type1", "macro"); Sea:SetAttribute("shift-macrotext1", "")   -- shift-click: nothing, so shift-drag can move it
+Sea:SetAttribute("type2", "macro"); Sea:SetAttribute("macrotext2", "/tribute settings")
+Sea.icon = Sea:CreateTexture(nil, "ARTWORK"); Sea.icon:SetPoint("TOPLEFT", 1, -1); Sea.icon:SetPoint("BOTTOMRIGHT", -1, 1); Sea.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+edges(Sea, { 0.18, 0.2, 0.24 }, "OVERLAY", 1)
+local seaHl = Sea:CreateTexture(nil, "HIGHLIGHT"); seaHl:SetAllPoints(Sea.icon); seaHl:SetColorTexture(1, 1, 1, 0.12)
+Sea.cd = CreateFrame("Cooldown", nil, Sea, "CooldownFrameTemplate"); Sea.cd:SetAllPoints(Sea.icon)
+Sea.count = Sea:CreateFontString(nil, "OVERLAY"); Sea.count:SetPoint("BOTTOMRIGHT", -2, 2)
+Sea.count:SetShadowColor(0, 0, 0, 1); Sea.count:SetShadowOffset(1, -1)
+Sea:SetMovable(true); Sea:SetResizable(true); Sea:SetClampedToScreen(true); Sea:RegisterForDrag("LeftButton")
+if Sea.SetResizeBounds then Sea:SetResizeBounds(24, 24, 160, 160) elseif Sea.SetMinResize then Sea:SetMinResize(24, 24); Sea:SetMaxResize(160, 160) end
+local function seaSave()
+  local l, t = Sea:GetLeft(), Sea:GetTop()
+  if l and t then DB.pos.sea = { l, t }; Sea:ClearAllPoints(); Sea:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t) end
+end
+local function seaFont()
+  local sz = math.floor(Sea:GetWidth() + 0.5)
+  Sea.count:SetFont(F_BOLD, math.max(9, math.floor(sz * 0.28)), "OUTLINE")
+end
+Sea:SetScript("OnDragStart", function(self) if IsShiftKeyDown() and not DB.locked and not combat() then self:StartMoving() end end)
+Sea:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); seaSave() end)
+-- the grip in the corner
+local grip = CreateFrame("Button", nil, Sea)
+grip:SetSize(12, 12); grip:SetPoint("BOTTOMRIGHT", 2, -2); grip:SetAlpha(0)
+grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+grip:SetScript("OnMouseDown", function() if not DB.locked and not combat() then Sea:StartSizing("BOTTOMRIGHT") end end)
+grip:SetScript("OnMouseUp", function()
+  Sea:StopMovingOrSizing()
+  if combat() then return end
+  local sz = math.floor(math.max(Sea:GetWidth(), Sea:GetHeight()) + 0.5)
+  sz = math.max(24, math.min(160, sz))
+  Sea:SetSize(sz, sz); DB.seaSize = sz
+  seaSave(); seaFont()
+end)
+Sea:SetScript("OnSizeChanged", function() seaFont() end)
+local function seaTip(self)
+  if not DB.locked then grip:SetAlpha(1) end
+  Tip:Begin(self, "BOTTOM")
+  local id = BAG.item.seaforium or 18594
+  Tip:Line(itemName(id) or "Large Seaforium Charge", C.text, nil, nil, F_BOLD, 13)
+  local n = BAG.count.seaforium or 0
+  Tip:Line(n > 0 and T("inBags"):format(n) or T("noneBags"), n > 0 and C.green or C.red)
+  Tip:Line(T("seaTip"), C.faint, nil, nil, F_SEMI, 10)
+  Tip:Done()
+end
+Sea:SetScript("OnEnter", seaTip)
+grip:SetScript("OnEnter", function() grip:SetAlpha(1) end)
+Sea:SetScript("OnLeave", function() if not grip:IsMouseOver() then grip:SetAlpha(0) end hideTip() end)
+grip:SetScript("OnLeave", function() if not Sea:IsMouseOver() then grip:SetAlpha(0) end end)
+
+local function updateSea()
+  local want = DB.seaBtn and (DB.barAlways or nearDM())
+  if not combat() then
+    Sea:SetShown(want and true or false)
+    local id = BAG.item.seaforium or 18594
+    Sea:SetAttribute("item1", "item:" .. id)
+  end
+  if not want then return end
+  local id = BAG.item.seaforium or 18594
+  local n = BAG.count.seaforium or 0
+  Sea.icon:SetTexture(itemIcon(id) or 134400)
+  Sea.icon:SetDesaturated(n == 0)
+  Sea.count:SetText(n > 0 and n or "")
+  Sea:SetEdge(n == 0 and { 0.48, 0.23, 0.2 } or { 0.18, 0.2, 0.24 })
+  local ok, start, dur2 = pcall(function()
+    if C_Container and C_Container.GetItemCooldown then return C_Container.GetItemCooldown(id) end
+    return GetItemCooldown(id)
+  end)
+  start, dur2 = plain(start), plain(dur2)
+  if ok and type(start) == "number" and type(dur2) == "number" and dur2 > 1.5 then Sea.cd:SetCooldown(start, dur2) else Sea.cd:Clear() end
+end
+
 local function updateBar()
-  local want = DB.bar and (DB.barAlways or inDM())
+  updateSea()
+  local want = DB.bar and (DB.barAlways or nearDM())
   if not combat() then Bar:SetShown(want and true or false) end
   if not want then return end
   local list = auras()
   for _, b in ipairs(slots) do
     local c = b.cons
     local st, txt, left = slotState(c, list)
+    local was = b.state
     b.state, b.txt, b.left = st, txt, left
+    if was ~= st then applyType(b) end
     local id = BAG.item[c.key] or (c.ids and c.ids[1])
     local tex = c.kind == "pet" and (UnitExists("pet") and (GetPetIcon and GetPetIcon()) or 132161) or itemIcon(id) or 134400
     b.icon:SetTexture(tex)
@@ -990,10 +1266,10 @@ local function updateBar()
     b:SetEdge(col)
     local n = BAG.count[c.key]
     b.count:SetText((c.kind ~= "pet" and n and n > 0) and n or "")
-    b.state_:SetText(c.kind == "count" and "" or txt)
-    local tc = st == "ok" and C.green or st == "low" and C.gold or C.red
-    b.state_:SetTextColor(tc[1], tc[2], tc[3])
-    if c.kind == "count" then b.state_:SetText(st == "ok" and "" or (st == "miss" and T("missing") or "")) end
+    -- a thin line under the icon: red = missing, gold = runs out soon, nothing = fine
+    local tc = st == "low" and C.gold or C.red
+    b.state_:SetColorTexture(tc[1], tc[2], tc[3], 0.9)
+    b.state_:SetShown(st ~= "ok")
   end
 end
 
@@ -1034,19 +1310,21 @@ end
 
 -- ---------------------------------------------------------------- checklist
 CheckList = CreateFrame("Frame", "TributeETACheck", UIParent)
-CheckList:SetSize(330, 230); CheckList:SetFrameStrata("HIGH"); CheckList:Hide()
+CheckList:SetSize(260, 200); CheckList:SetFrameStrata("HIGH"); CheckList:Hide()
 skin(CheckList)
 movable(CheckList, "check")
-local ckHead = label(CheckList, "", C.gold); ckHead:SetPoint("TOPLEFT", 16, -16)
-local ckClose = closeButton(CheckList, function() CheckList:Hide() end); ckClose:SetPoint("TOPRIGHT", -10, -10)
+local ckHead = label(CheckList, "", C.gold); ckHead:SetPoint("TOPLEFT", 12, -13)
+local ckClose = closeButton(CheckList, function() CheckList:Hide() end); ckClose:SetPoint("TOPRIGHT", -6, -7)
 local ckRows = {}
-for i = 1, 8 do
-  local mark = CheckList:CreateTexture(nil, "ARTWORK"); mark:SetSize(14, 14); mark:SetPoint("TOPLEFT", 16, -40 - (i - 1) * 22)
-  local k = fs(CheckList, F_SEMI, 12); k:SetPoint("LEFT", mark, "RIGHT", 6, 0); k:SetWidth(190)
-  local v = fs(CheckList, F_SEMI, 12); v:SetPoint("TOPRIGHT", -16, -38 - (i - 1) * 22); v:SetJustifyH("RIGHT")
+for i = 1, 9 do
+  local mark = CheckList:CreateTexture(nil, "ARTWORK"); mark:SetSize(11, 11); mark:SetPoint("TOPLEFT", 12, -34 - (i - 1) * 16)
+  local k = fs(CheckList, F_SEMI, 10); k:SetPoint("LEFT", mark, "RIGHT", 5, 0); k:SetWidth(150); k:SetJustifyH("LEFT")
+  if k.SetWordWrap then k:SetWordWrap(false) end
+  local v = fs(CheckList, F_SEMI, 10); v:SetPoint("TOPRIGHT", -12, -33 - (i - 1) * 16); v:SetJustifyH("RIGHT")
   ckRows[i] = { mark = mark, k = k, v = v }
 end
 function CheckList:Open()
+  DB.checkShown = now()
   scanBags()
   local items = {}
   local miss = 0
@@ -1078,7 +1356,8 @@ function CheckList:Open()
       r.mark:Show(); r.k:Show(); r.v:Show()
     else r.mark:Hide(); r.k:Hide(); r.v:Hide() end
   end
-  self:SetHeight(48 + math.min(#items, 8) * 22)
+  self:SetHeight(42 + math.min(#items, 9) * 16)
+  self:SetScale(DB.checkScale or 1)
   place(self, "check", "TOP", UIParent, "TOP", 0, -160)
   self:Show()
   C_Timer.After(30, function() if self:IsShown() and not self:IsMouseOver() then self:Hide() end end)
@@ -1122,6 +1401,15 @@ do
   local bg = mmb:CreateTexture(nil, "BACKGROUND"); bg:SetSize(20, 20); bg:SetPoint("TOPLEFT", 7, -5); bg:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
   local icon = mmb:CreateTexture(nil, "ARTWORK"); icon:SetSize(21, 21); icon:SetPoint("TOPLEFT", 5, -5); icon:SetTexture(TEX .. "Logo")
   local border = mmb:CreateTexture(nil, "OVERLAY"); border:SetSize(53, 53); border:SetPoint("TOPLEFT"); border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+  -- look like a LibDBIcon button: centred like the others in minimap bags, and skins such as
+  -- DarkMode (which dress every "LibDBIcon10_" button, ring included) dress this one too
+  bg:ClearAllPoints(); icon:ClearAllPoints(); border:ClearAllPoints(); border:SetPoint("TOPLEFT")
+  if AddonCompartmentFrame then
+    border:SetSize(50, 50); bg:SetSize(24, 24); bg:SetPoint("CENTER"); icon:SetSize(18, 18); icon:SetPoint("CENTER")
+  else
+    border:SetSize(53, 53); bg:SetSize(20, 20); bg:SetPoint("TOPLEFT", 7, -5); icon:SetSize(17, 17); icon:SetPoint("TOPLEFT", 7, -6)
+  end
+  if _G["LibDBIcon10_TributeETA"] == nil then _G["LibDBIcon10_TributeETA"] = mmb end
 end
 local atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
 local function placeMM()
@@ -1177,12 +1465,12 @@ refreshAll = function()
 
   if Main:IsShown() and DB.page == "runs" then
     local tv = {
-      { T("tRuns"), tostring(S.runs), T("total"):format(longDur(S.time)), C.text },
+      { T("tRuns"), tostring(S.runs), ((S.all or 0) > S.runs) and T("noTribN"):format(S.all - S.runs) or T("total"):format(longDur(S.time)), C.text },
       { T("tAvg"), S.avg and dur(S.avg) or "-", S.best and T("best"):format(dur(S.best)) or "", C.text },
       { T("tGold"), money(S.gold, true), T("beforeCost"), C.text },
       { T("tNet"), (S.net >= 0 and "+" or "") .. money(S.net, true), S.runs > 0 and T("perRun"):format(money(S.net / S.runs, true)) or "", C.green },
       { T("tPerHour"), money(S.perHour, true), S.bestHour > 0 and T("bestHour"):format(money(S.bestHour, true)) or "", C.gold },
-      { T("tDeaths"), tostring(S.deaths), T("inRuns"):format(S.deathRuns, S.runs), S.deaths > 0 and C.red or C.text },
+      { T("tDeaths"), tostring(S.allDeaths or 0), T("inRuns"):format(S.allDeathRuns or 0, S.all or 0), (S.allDeaths or 0) > 0 and C.red or C.text },
     }
     for i, t in ipairs(tiles) do
       t.k:SetText(tv[i][1]); t.v:SetText(tv[i][2]); t.s:SetText(tv[i][3]); t.v:SetTextColor(tv[i][4][1], tv[i][4][2], tv[i][4][3])
@@ -1253,9 +1541,20 @@ refreshAll = function()
       else r:Hide() end
     end
   elseif Main:IsShown() and DB.page == "settings" then
-    local text = { bar = T("setBar"), barAlways = T("setBarAlways"), small = T("setSmall"), check = T("setCheck"), remind = T("setRemind"), locked = T("setLock"), minimap = T("setMinimap") }
+    local text = { bar = T("setBar"), barAlways = T("setBarAlways"), small = T("setSmall"), check = T("setCheck"), remind = T("setRemind"), locked = T("setLock"), minimap = T("setMinimap"), barVertical = T("setVertical"), chat = T("setChat"), seaBtn = T("setSea") }
     for _, r in ipairs(toggles) do r.text:SetText(text[r.key]); r.on:SetShown(DB[r.key] and true or false); r.off:SetShown(not DB[r.key]) end
+    slotHead:SetText(T("barSlots"))
+    barStep(string.upper(T("barSize"))); checkStep(string.upper(T("checkSize")))
+    for _, b in ipairs(slotBtns) do
+      local c = b.cons
+      local id = BAG.item[c.key] or (c.ids and c.ids[1])
+      b.icon:SetTexture(c.kind == "pet" and 132161 or itemIcon(id) or (c.kind == "food" and 133984) or 134400)
+      local off = slotHidden(c)
+      b.icon:SetDesaturated(off and true or false); b.icon:SetAlpha(off and 0.35 or 1)
+      b:SetEdge(off and { 0.18, 0.2, 0.24 } or { 0.55, 0.45, 0.18 })
+    end
     langBtn.text:SetText(T("language"))
+    checkBtn.text:SetText(T("btnCheck")); resetBtn.text:SetText(T("btnReset"))
     helpText:SetText(T("help"))
   end
 
@@ -1266,11 +1565,14 @@ end
 
 toggle(1, "bar"); toggle(2, "barAlways"); toggle(3, "small"); toggle(4, "check"); toggle(5, "remind"); toggle(6, "locked")
 toggle(7, "minimap", function() placeMM() end)
+toggle(8, "barVertical", function() setSecure() end)
+toggle(9, "chat")
+toggle(10, "seaBtn")
 
 -- ---------------------------------------------------------------- events
 local ev = CreateFrame("Frame")
 local function on(e) pcall(ev.RegisterEvent, ev, e) end
-for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY", "CHAT_MSG_LOOT",
+for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "PLAYER_MONEY", "CHAT_MSG_LOOT",
   "BAG_UPDATE_DELAYED", "PLAYER_DEAD", "UNIT_AURA", "UNIT_PET", "PLAYER_REGEN_ENABLED", "GOSSIP_SHOW", "ENCOUNTER_START", "ENCOUNTER_END",
   "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_CHANNEL_START", "UNIT_SPELLCAST_SUCCEEDED", "CHAT_MSG_SYSTEM", "PLAYER_LOGOUT", "COMBAT_LOG_EVENT_UNFILTERED" }) do on(e) end
 
@@ -1288,7 +1590,10 @@ ev:SetScript("OnEvent", function(_, e, a1, ...)
   if not DB then return end
   if e == "PLAYER_LOGIN" then
     lastMoney = GetMoney()
+    Bar:SetScale(DB.barScale or 1)   -- before placing: saved positions are in the window's own scale
     place(Bar, "bar", "TOP", UIParent, "TOP", 0, -110)
+    Sea:SetSize(DB.seaSize or 44, DB.seaSize or 44)
+    place(Sea, "sea", "TOP", UIParent, "TOP", 0, -170)
     place(Small, "small", "TOPRIGHT", UIParent, "TOPRIGHT", -220, -230)
     place(Main, "main", "CENTER", UIParent, "CENTER", 0, 40)
     placeMM()
@@ -1296,13 +1601,17 @@ ev:SetScript("OnEvent", function(_, e, a1, ...)
     C_Timer.After(2, checkZone)
     -- a heartbeat: units, timers on the bar and the small window
     C_Timer.NewTicker(1, function()
-      if RUN and inDM() then RUN.last = now(); scanUnits() end
+      if RUN and inDM() then RUN.last = now(); scanUnits()
+      elseif RUN and RUN.out then
+        local limit = (RUN.away or UnitIsDeadOrGhost("player")) and 1200 or 300
+        if now() - RUN.out > limit then finishRun() end
+      end
       if Bar:IsShown() or Small:IsShown() or Main:IsShown() then
         if Main:IsShown() and DB.page == "runs" and RUN then refreshAll() else updateBar(); updateSmall(stats()) end
       end
     end)
     refreshAll()
-  elseif e == "PLAYER_ENTERING_WORLD" or e == "ZONE_CHANGED_NEW_AREA" then
+  elseif e == "PLAYER_ENTERING_WORLD" or e == "ZONE_CHANGED_NEW_AREA" or e == "ZONE_CHANGED" then
     C_Timer.After(1, checkZone)
   elseif e == "PLAYER_MONEY" then
     local m = GetMoney()
@@ -1313,11 +1622,14 @@ ev:SetScript("OnEvent", function(_, e, a1, ...)
   elseif e == "BAG_UPDATE_DELAYED" then
     bagChanged(); setSecure(); updateBar()
   elseif e == "PLAYER_DEAD" then
-    if RUN then RUN.deaths = (RUN.deaths or 0) + 1 end
+    if RUN and now() - (RUN.lastDeath or 0) > 5 then RUN.deaths = (RUN.deaths or 0) + 1; RUN.lastDeath = now() end
+  elseif e == "UNIT_AURA" and a1 == "player" and RUN and not RUN.kill and inDM() then
+    for _, a in ipairs(auras()) do if a.name:find("Gordok", 1, true) then gordokDied(); break end end
+    updateBar()
   elseif e == "UNIT_AURA" or e == "UNIT_PET" then
     if a1 == "player" or a1 == "pet" or e == "UNIT_PET" then updateBar() end
   elseif e == "PLAYER_REGEN_ENABLED" then
-    if pending then setSecure() end
+    setSecure()   -- buff states may have changed in combat: re-arm every slot
     updateBar()
   elseif e == "GOSSIP_SHOW" then
     if unitNpc("npc") == NPC.KROMCRUSH and RUN then RUN.krom = true; if Alert.krom then Alert.krom = nil; Alert:Hide() end end
@@ -1340,6 +1652,9 @@ ev:SetScript("OnEvent", function(_, e, a1, ...)
     local ok, _, sub, _, srcGUID, _, _, _, dstGUID, _, _, _, _, spellName = pcall(CombatLogGetCurrentEventInfo)
     if not ok then return end
     sub, srcGUID, dstGUID, spellName = plain(sub), plain(srcGUID), plain(dstGUID), plain(spellName)
+    DBG.cleu = DBG.cleu + 1
+    noteZone(srcGUID); if RUN then noteZone(dstGUID) end
+    if not RUN then return end
     if sub == "UNIT_DIED" and npcID(dstGUID) == NPC.GORDOK then gordokDied()
     elseif npcID(srcGUID) == NPC.CHORUSH and type(sub) == "string" and sub:find("SPELL_CAST") then setCho(classify(spellName))
     elseif (npcID(dstGUID) == NPC.GORDOK or npcID(srcGUID) == NPC.GORDOK) and sub and sub:find("DAMAGE") then gordokPulled() end
@@ -1360,7 +1675,16 @@ SlashCmdList.TRIBUTEETA = function(msg)
   elseif msg == "bar" then DB.bar = not DB.bar; if DB.bar then DB.barAlways = true end refreshAll()
   elseif msg == "small" then DB.small = not DB.small; refreshAll()
   elseif msg == "check" then CheckList:Open()
-  elseif msg == "reset" then DB.pos = {}; place(Bar, "bar", "TOP", UIParent, "TOP", 0, -110); place(Small, "small", "TOPRIGHT", UIParent, "TOPRIGHT", -220, -230); place(Main, "main", "CENTER", UIParent, "CENTER", 0, 40)
+  elseif msg == "reset" then DB.pos = {}; place(Bar, "bar", "TOP", UIParent, "TOP", 0, -110); if not combat() then place(Sea, "sea", "TOP", UIParent, "TOP", 0, -170) end; place(Small, "small", "TOPRIGHT", UIParent, "TOPRIGHT", -220, -230); place(Main, "main", "CENTER", UIParent, "CENTER", 0, 40)
   elseif msg == "da" or msg == "en" then DB.lang = msg; refreshAll()
+  elseif msg == "debug" then
+    local ok, name, kind, _, _, _, _, _, id = pcall(GetInstanceInfo)
+    say(("instance: %s / %s / %s   subzone: %s / %s"):format(tostring(name), tostring(kind), tostring(id), tostring(GetSubZoneText()), tostring(GetMinimapZoneText())))
+    local okM, map = pcall(C_Map.GetBestMapForUnit, "player")
+    say(("map: %s   inDM: %s   atEntrance: %s"):format(tostring(okM and map), tostring(inDM()), tostring(atEntrance())))
+    local okG, g = pcall(UnitGUID, "target")
+    say(("target GUID: %s   secret: %s   npc: %s   copy: %s"):format(tostring(plain(g)), tostring(okG and secret(g)), tostring(npcID(g)), tostring(zoneOf(g))))
+    say(("combat log events seen: %d"):format(DBG.cleu))
+    if RUN then say(("run %d: copy %s, gordok %s, deaths %d, out %s"):format(RUN.n, tostring(RUN.zone), RUN.kill and "dead" or "alive", RUN.deaths or 0, tostring(RUN.out))) else say("no run going") end
   else say(T("help")) end
 end
