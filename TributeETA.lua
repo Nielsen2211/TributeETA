@@ -25,7 +25,7 @@ local CONS = {
   { key = "stout", kind = "buff", ids = { 18284 }, names = { "Kreeg's Stout Beatdown" }, auras = { "Kreeg", "Stout" }, short = "Stout" },
   { key = "manapot", kind = "count", ids = { 13444 }, names = { "Major Mana Potion" }, need = 4, short = "MP" },
   { key = "invis", kind = "count", ids = { 9172, 3823 }, names = { "Invisibility Potion", "Lesser Invisibility Potion" }, need = 1, short = "Inv" },
-  { key = "seaforium", kind = "count", ids = { 18594 }, names = { "Large Seaforium Charge" }, need = 1, short = "Sea" },
+  { key = "seaforium", kind = "count", ids = { 4398, 18594 }, names = { "Large Seaforium Charge", "Powerful Seaforium Charge" }, need = 1, short = "Sea" },
   { key = "grenade", kind = "count", ids = { 15993, 10562, 4390 }, names = { "Thorium Grenade", "Hi-Explosive Bomb", "Iron Grenade" }, need = 1, short = "Gr" },
   { key = "pet", kind = "pet", short = "Pet" },
 }
@@ -37,7 +37,7 @@ local LOC = {
   en = {
     runs = "Runs", cons = "Consumables", loot = "Loot", settings = "Settings", today = "Today", week = "7 days", all = "All",
     tRuns = "RUNS", tAvg = "AVG. TIME", tGold = "GOLD", tNet = "NET", tPerHour = "NET / HOUR", tDeaths = "DEATHS",
-    total = "%s total", best = "best %s", beforeCost = "before costs", perRun = "%s per run", bestHour = "best run: %s/h", inRuns = "in %d of %d runs", noTribN = "+ %d without tribute",
+    total = "%s total", best = "best %s", beforeCost = "before costs", perRun = "%s per run", bestHour = "best: %s/h", inRuns = "in %d of %d runs", noTribN = "+ %d failed",
     colStart = "START", colTime = "TIME", colGold = "GOLD", colUsed = "USED", colNet = "NET", colDead = "DIED", colItem = "BEST ITEM",
     legend = "Green time = faster than your average  ·  click a run for details", noRuns = "No tribute runs yet. Enter Dire Maul North and kill King Gordok.",
     run = "RUN %d", choRush = "Cho'Rush", deaths0 = "no deaths", deaths1 = "died once", deathsN = "died %d times", unknown = "unknown",
@@ -63,7 +63,7 @@ local LOC = {
   da = {
     runs = "Runs", cons = "Consumables", loot = "Loot", settings = "Indstillinger", today = "I dag", week = "7 dage", all = "Alt",
     tRuns = "RUNS", tAvg = "GNS. TID", tGold = "GULD", tNet = "NETTO", tPerHour = "NETTO / TIME", tDeaths = "DØDSFALD",
-    total = "%s i alt", best = "bedste %s", beforeCost = "før forbrug", perRun = "%s pr. run", bestHour = "bedste run: %s/t", inRuns = "i %d af %d runs", noTribN = "+ %d uden tribute",
+    total = "%s i alt", best = "bedste %s", beforeCost = "før forbrug", perRun = "%s pr. run", bestHour = "bedst: %s/t", inRuns = "i %d af %d runs", noTribN = "+ %d fejlet",
     colStart = "START", colTime = "TID", colGold = "GULD", colUsed = "BRUGT", colNet = "NETTO", colDead = "DØD", colItem = "BEDSTE ITEM",
     legend = "Grøn tid = hurtigere end dit gennemsnit  ·  klik et run for detaljer", noRuns = "Ingen tribute-runs endnu. Gå ind i Dire Maul North og dræb King Gordok.",
     run = "RUN %d", choRush = "Cho'Rush", deaths0 = "ingen dødsfald", deaths1 = "døde 1 gang", deathsN = "døde %d gange", unknown = "ukendt",
@@ -145,7 +145,7 @@ end
 local function longDur(sec)
   sec = math.floor(sec or 0)
   local h, m = math.floor(sec / 3600), math.floor(sec / 60) % 60
-  if h > 0 then return h .. "t " .. m .. "m" end
+  if h > 0 then return h .. ((DB and DB.lang == "da") and "t " or "h ") .. m .. "m" end
   return m .. "m"
 end
 local function cap(s) return (s:lower():gsub("^%l", string.upper)) end
@@ -1212,7 +1212,7 @@ Sea:SetScript("OnSizeChanged", function() seaFont() end)
 local function seaTip(self)
   if not DB.locked then grip:SetAlpha(1) end
   Tip:Begin(self, "BOTTOM")
-  local id = BAG.item.seaforium or 18594
+  local id = BAG.item.seaforium or 4398
   Tip:Line(itemName(id) or "Large Seaforium Charge", C.text, nil, nil, F_BOLD, 13)
   local n = BAG.count.seaforium or 0
   Tip:Line(n > 0 and T("inBags"):format(n) or T("noneBags"), n > 0 and C.green or C.red)
@@ -1228,11 +1228,11 @@ local function updateSea()
   local want = DB.seaBtn and (DB.barAlways or nearDM())
   if not combat() then
     Sea:SetShown(want and true or false)
-    local id = BAG.item.seaforium or 18594
+    local id = BAG.item.seaforium or 4398
     Sea:SetAttribute("item1", "item:" .. id)
   end
   if not want then return end
-  local id = BAG.item.seaforium or 18594
+  local id = BAG.item.seaforium or 4398
   local n = BAG.count.seaforium or 0
   Sea.icon:SetTexture(itemIcon(id) or 134400)
   Sea.icon:SetDesaturated(n == 0)
